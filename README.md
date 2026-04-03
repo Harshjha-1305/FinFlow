@@ -1,70 +1,122 @@
-# Getting Started with Create React App
+# FinFlow — Finance Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clean, dark-themed, interactive finance dashboard built with React.
 
-## Available Scripts
+🔗 **Live Demo**: https://your-vercel-url.vercel.app
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Setup & Run Locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+git clone https://github.com/YOUR_USERNAME/finance-dashboard.git
+cd finance-dashboard
+npm install
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Open http://localhost:3000
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Build for Production
 
-### `npm run build`
+```bash
+npm run build
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+src/
+├── api/
+│ └── mockApi.js # Simulated async API with delays
+├── components/
+│ ├── Sidebar.jsx # Navigation + role switcher
+│ ├── TransactionModal.jsx # Add / edit modal form
+│ ├── LoadingScreen.jsx # Animated loading state
+│ └── SavingToast.jsx # Saving spinner toast
+├── context/
+│ └── AppContext.js # Global state (Context API)
+├── data/
+│ └── transactions.js # Default mock dataset
+├── pages/
+│ ├── Overview.jsx # Dashboard with charts
+│ ├── Transactions.jsx # Full transactions table
+│ └── Insights.jsx # Analytics & insights
+├── App.js
+└── index.css # All styles + animations
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Features
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Core
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+| Feature            | Details                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| Dashboard Overview | Summary cards, bar trend chart, donut spending chart, recent transactions                    |
+| Transactions       | Full list with date, amount, category, type                                                  |
+| Search             | Real-time search by description or category                                                  |
+| Filter             | Filter by type (income/expense) and category                                                 |
+| Sort               | Sort by date, category, or amount (asc/desc)                                                 |
+| Role-Based UI      | Admin can add/edit/delete; Viewer is read-only                                               |
+| Insights           | Top spending category, monthly change, savings rate, avg monthly expense, category breakdown |
+| State Management   | React Context API — transactions, filters, role, date range all in one store                 |
+| Responsive         | Works on mobile, tablet, desktop                                                             |
+| Empty States       | Graceful handling when no data or no filter results                                          |
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Optional (All Implemented)
 
-## Learn More
+| Feature                  | Details                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Dark Mode                | Full dark theme using CSS variables — entire app                                      |
+| localStorage Persistence | Auto-saves all changes; survives page refresh                                         |
+| Mock API                 | Simulated fetch/create/update/delete with async delays and loading states             |
+| Animations               | Page entrance, staggered card delays, progress bar grow, modal slide-in, button press |
+| CSV Export               | Exports current filtered view as downloadable .csv                                    |
+| Date Range Filter        | From/To date pickers in Transactions; Clear button when active                        |
+| Group by Month           | Toggle grouped view with per-month income, expense, and net summary                   |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Tech Stack
 
-### Code Splitting
+- **React** (Create React App)
+- **Chart.js** + **react-chartjs-2** — Bar, Line, Doughnut charts
+- **React Context API** — global state management
+- **CSS Variables** — theming and dark mode
+- **localStorage** — data persistence
+- **Vercel** — deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## Role-Based UI
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+| Feature            | Admin | Viewer |
+| ------------------ | ----- | ------ |
+| View dashboard     | ✅    | ✅     |
+| View transactions  | ✅    | ✅     |
+| View insights      | ✅    | ✅     |
+| Add transaction    | ✅    | ❌     |
+| Edit transaction   | ✅    | ❌     |
+| Delete transaction | ✅    | ❌     |
+| Reset data         | ✅    | ❌     |
 
-### Making a Progressive Web App
+Switch roles using the toggle in the sidebar.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## Assumptions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- All amounts are in INR (₹)
+- Mock data covers Jan–Mar 2025
+- Role switching is frontend-only simulation (no backend auth)
+- Mock API simulates ~400–800ms network delay
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Author
 
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built for Zorvyn Frontend Internship Assignment — April 2026
