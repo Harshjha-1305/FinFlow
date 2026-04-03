@@ -2,28 +2,7 @@
 
 A clean, dark-themed, interactive finance dashboard built with React.
 
-🔗 **Live Demo**: https://your-vercel-url.vercel.app
-
----
-
-## Setup & Run Locally
-
-```bash
-git clone https://github.com/YOUR_USERNAME/finance-dashboard.git
-cd finance-dashboard
-npm install
-npm start
-```
-
-Open http://localhost:3000
-
----
-
-## Build for Production
-
-```bash
-npm run build
-```
+🔗 **Live Demo**: [https://finflow-gray.vercel.app/](https://vercel.com/harshs-projects-653dc9a4)
 
 ---
 
@@ -31,22 +10,22 @@ npm run build
 
 src/
 ├── api/
-│ └── mockApi.js # Simulated async API with delays
+│   └── mockApi.js           # Simulated async API with delays
 ├── components/
-│ ├── Sidebar.jsx # Navigation + role switcher
-│ ├── TransactionModal.jsx # Add / edit modal form
-│ ├── LoadingScreen.jsx # Animated loading state
-│ └── SavingToast.jsx # Saving spinner toast
+│   ├── Sidebar.jsx           # Navigation + role switcher
+│   ├── TransactionModal.jsx  # Add / edit modal form
+│   ├── LoadingScreen.jsx     # Animated loading state
+│   └── SavingToast.jsx       # Saving spinner toast
 ├── context/
-│ └── AppContext.js # Global state (Context API)
+│   └── AppContext.js         # Global state (Context API)
 ├── data/
-│ └── transactions.js # Default mock dataset
+│   └── transactions.js       # Default mock dataset
 ├── pages/
-│ ├── Overview.jsx # Dashboard with charts
-│ ├── Transactions.jsx # Full transactions table
-│ └── Insights.jsx # Analytics & insights
+│   ├── Overview.jsx          # Dashboard with charts
+│   ├── Transactions.jsx      # Full transactions table
+│   └── Insights.jsx          # Analytics & insights
 ├── App.js
-└── index.css # All styles + animations
+└── index.css                 # All styles + animations
 
 ---
 
